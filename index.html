@@ -336,7 +336,7 @@ let name='';
 function read(){const m=/^#m-([0-9a-f]+)$/.exec(location.hash),q=/^#moi-([a-z0-9-]+-[a-z0-9]+)$/i.exec(location.hash),z=/^#([a-z0-9]+(?:-[a-z0-9]+)+)$/i.exec(location.hash);
   if(m){try{name=dec(m[1]).slice(0,60)}catch(e){}}
   else if(q)name=unslugOld(q[1].toLowerCase()).slice(0,60);
-  else if(z&&z[1]!=='tao-link')name=unslug(z[1].toLowerCase()).slice(0,60);
+  else if(z&&z[1]!=='tao-link')name=unslug(({'nam-doan-cr7':'nam-doan-r3'})[z[1].toLowerCase()]||z[1].toLowerCase()).slice(0,60);
   else if(!location.hash)name='';
   document.documentElement.classList.toggle('guest',!!name);
   all('[data-n]').forEach(e=>{e.dataset.d??=e.textContent;e.textContent=name||e.dataset.d});
